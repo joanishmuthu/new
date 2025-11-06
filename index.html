@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Countdown 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1, h2, p {
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #ff4081;
+      animation-delay: 0.5s;
+    }
+
+    h2 {
+      font-size: 1.3em;
+      color: #4a148c;
+      margin-top: 10px;
+      animation-delay: 1.5s;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-top: 20px;
+      color: #222;
+      animation-delay: 2.5s;
+    }
+
+    #clock {
+      font-size: 1.5em;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ff006e;
+      animation-delay: 3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Another 20 days to go for your birthday! 🥳</h1>
+  <h2>Advance happy birthday my dear wifeyyyy!!!💗</h2>
+  <h2>Let the upcoming years blossom as beautiful as you💐</h2>
+  <p>⏰ Current Time:</p>
+  <div id="clock"></div>
+
+  <script>
+    // Real-time ticking clock
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours().toString().padStart(2, '0');
+      let minutes = now.getMinutes().toString().padStart(2, '0');
+      let seconds = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Popup message after a short delay
+    setTimeout(() => {
+      alert("🎂 20 days to go for your birthday! 💖");
+    }, 2000);
+  </script>
+</body>
+</html>
