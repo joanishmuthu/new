@@ -3,58 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Birthday Countdown 🎂</title>
+  <title>Birthday Countdown 💖</title>
   <style>
     body {
       margin: 0;
       height: 100vh;
-      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      background: radial-gradient(circle at top left, #ffdde1, #ee9ca7);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       font-family: 'Poppins', sans-serif;
-      color: #333;
+      color: #fff;
       text-align: center;
       overflow: hidden;
+      position: relative;
     }
 
-    h1, h2, p {
+    h1, h2, p, #countdown {
       opacity: 0;
       animation: fadeIn 2s ease forwards;
     }
 
     h1 {
       font-size: 2em;
-      color: #ff4081;
+      color: #ff80ab;
       animation-delay: 0.5s;
+      text-shadow: 2px 2px 8px rgba(255, 192, 203, 0.6);
     }
 
     h2 {
       font-size: 1.3em;
-      color: #4a148c;
+      color: #ffe3f4;
       margin-top: 10px;
       animation-delay: 1.5s;
+      text-shadow: 1px 1px 6px rgba(255, 255, 255, 0.5);
     }
 
     p {
-      font-size: 1.2em;
+      font-size: 1.1em;
       margin-top: 20px;
-      color: #222;
+      color: #fff;
       animation-delay: 2.5s;
     }
 
-    #clock {
-      font-size: 1.5em;
-      margin-top: 20px;
+    #countdown {
+      font-size: 2em;
       font-weight: bold;
-      color: #ff006e;
+      color: #ffb6c1;
+      margin-top: 10px;
       animation-delay: 3s;
+      text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.7);
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: absolute;
+      color: #ffb6c1;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
     }
   </style>
 </head>
@@ -62,25 +80,58 @@
   <h1>🎉 Another 20 days to go for your birthday! 🥳</h1>
   <h2>Advance happy birthday my dear wifeyyyy!!!💗</h2>
   <h2>Let the upcoming years blossom as beautiful as you💐</h2>
-  <p>⏰ Current Time:</p>
-  <div id="clock"></div>
+  <p>⏰ Countdown to your special day:</p>
+  <div id="countdown"></div>
 
   <script>
-    // Real-time ticking clock
-    function updateClock() {
-      const now = new Date();
-      let hours = now.getHours().toString().padStart(2, '0');
-      let minutes = now.getMinutes().toString().padStart(2, '0');
-      let seconds = now.getSeconds().toString().padStart(2, '0');
-      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+    // Countdown logic to November 26
+    const now = new Date();
+    let targetYear = now.getFullYear();
+    const birthday = new Date(targetYear, 10, 26, 0, 0, 0); // 10 = November
+    if (now > birthday) targetYear += 1;
+    const targetDate = new Date(targetYear, 10, 26, 0, 0, 0);
 
-    // Popup message after a short delay
+    function updateCountdown() {
+      const currentTime = new Date().getTime();
+      const distance = targetDate.getTime() - currentTime;
+
+      if (distance <= 0) {
+        document.getElementById("countdown").textContent = "🎂 Happy Birthday, my love! 💖";
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Floating hearts animation generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // Romantic popup message
     setTimeout(() => {
-      alert("🎂 20 days to go for your birthday! 💖");
-    }, 2000);
+      alert("💗 Counting down the days to your birthday, my love! 💞");
+    }, 2500);
   </script>
 </body>
 </html>
